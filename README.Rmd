@@ -294,7 +294,7 @@ pbmc_small_UMAP |>
 ```
 
 
-![plotly screenshot](inst/extdata/plotly.png)
+![plotly screenshot](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/plotly.png)
 
 # Cell type prediction
 
