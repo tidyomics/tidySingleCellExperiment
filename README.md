@@ -475,7 +475,7 @@ pbmc_small_UMAP |>
 ```
 
 <figure>
-<img src="inst/extdata/plotly.png" alt="plotly screenshot" />
+<img src="https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/plotly.png" alt="plotly screenshot" />
 <figcaption aria-hidden="true">plotly screenshot</figcaption>
 </figure>
 
