@@ -47,7 +47,7 @@ setMethod("join_features", "SingleCellExperiment", function(.data,
 
     # Shape is long
     if (shape == "long") {
-        feature_data <- as.data.frame(rowData(.data))
+        feature_data <- rowData(.data)
       
         # Suppress generic data frame creation message produced by left_join
         suppressMessages({
@@ -65,9 +65,13 @@ setMethod("join_features", "SingleCellExperiment", function(.data,
         })
       
         if (ncol(feature_data) > 0L) {
-            rows <- match(.data[[".feature"]], rownames(feature_data))
+            feature_ids <- rownames(feature_data)
+            if (is.null(feature_ids)) {
+                feature_ids <- as.character(seq_len(nrow(feature_data)))
+            }
+            rows <- match(.data[[".feature"]], feature_ids)
             feature_data <- feature_data[rows, , drop=FALSE]
-            fields <- tail(make.unique(
+            fields <- utils::tail(make.unique(
                 c(names(as_tibble(.data)), names(feature_data)),
                 sep=".rowData"), ncol(feature_data))
             for (i in seq_along(fields)) {
