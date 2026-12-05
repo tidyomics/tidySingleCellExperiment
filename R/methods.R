@@ -162,7 +162,7 @@ setMethod("aggregate_cells", "SingleCellExperiment", function(.data,
     aggregation_function=Matrix::rowSums,
     ...) {
 
-    if (anyDuplicated(rownames(.data))) {
+    if (anyDuplicated(rownames(.data)) > 0L) {
         stop("aggregate_cells() does not support duplicated feature names.",
              call. = FALSE)
     }
