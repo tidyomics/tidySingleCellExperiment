@@ -395,7 +395,7 @@ pbmc_small_cell_type %>%
     custom_theme
 ```
 
-## Subsample cells within each group
+# Subsample cells within each group
 
 To keep at most the same number of cells from each level of a column in
 `colData`, sample the column positions within each group and subset the
@@ -410,6 +410,7 @@ kept <- unlist(lapply(cells_by_group, function(cells) {
     cells[sample.int(length(cells), min(50L, length(cells)))]
 }), use.names=FALSE)
 subsampled <- pbmc_small[, sort(kept)]
+subsampled
 ```
 
 Groups with missing values in the grouping column are omitted by `split()`.
