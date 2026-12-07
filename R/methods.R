@@ -47,6 +47,7 @@ setMethod("join_features", "SingleCellExperiment", function(.data,
 
     # Shape is long
     if (shape == "long") {
+        feature_data <- rowData(.data)
       
         # Suppress generic data frame creation message produced by left_join
         suppressMessages({
@@ -63,6 +64,21 @@ setMethod("join_features", "SingleCellExperiment", function(.data,
                         contains(".abundance"), everything())
         })
       
+        if (ncol(feature_data) > 0L) {
+            feature_ids <- rownames(feature_data)
+            if (is.null(feature_ids)) {
+                feature_ids <- as.character(seq_len(nrow(feature_data)))
+            }
+            rows <- match(.data[[".feature"]], feature_ids)
+            feature_data <- feature_data[rows, , drop=FALSE]
+            fields <- utils::tail(make.unique(
+                c(names(as_tibble(.data)), names(feature_data)),
+                sep=".rowData"), ncol(feature_data))
+            for (i in seq_along(fields)) {
+                .data[[fields[i]]] <- feature_data[[i]]
+            }
+        }
+
         # Provide data frame creation and abundance column message
         if (any(class(.data) == "tbl_df")) {
             
