@@ -3,7 +3,7 @@
 
 \section{Changes in version 1.20.3}{
 \itemize{
-    \item Fixed \code{as_tibble()} for \code{SingleCellExperiment} objects with nested \code{DataFrame}, \code{List}, \code{GRanges}, or \code{Rle} columns in \code{colData}, avoiding coercion errors through \code{S4Vectors::as.data.frame()}.
+    \item Sped up and fixed \code{as_tibble()} for \code{SingleCellExperiment} objects with nested \code{DataFrame}, \code{SplitDataFrameList}, \code{List}, \code{GRanges}, \code{Rle}, or sparse matrix columns in \code{colData}, avoiding slow coercion through \code{S4Vectors::as.data.frame()} and per-element S4 allocation.
     \item Added unit tests for nested \code{colData} types, existing \code{.cell} columns, and unnamed/empty \code{SingleCellExperiment} objects.
 }}
 

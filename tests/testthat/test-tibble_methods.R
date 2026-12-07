@@ -19,7 +19,11 @@ test_that("as_tibble() preserves nested List, SplitDataFrameList, DFrame, and Rl
         c(paste0("CASS", i, "A"), paste0("CASS", i, "B"))
     }))
     tcr_df_list <- IRanges::SplitDataFrameList(lapply(seq_len(ncol(sce)), function(i) {
-        S4Vectors::DataFrame(cdr3 = paste0("CASS", i), v_gene = paste0("TRBV", i))
+        if (i == 3L) {
+            S4Vectors::DataFrame(cdr3 = character(0), v_gene = character(0))
+        } else {
+            S4Vectors::DataFrame(cdr3 = paste0("CASS", i), v_gene = paste0("TRBV", i))
+        }
     }))
     nested_df <- S4Vectors::DataFrame(
         chain = rep("TRB", ncol(sce)),
@@ -40,9 +44,12 @@ test_that("as_tibble() preserves nested List, SplitDataFrameList, DFrame, and Rl
     expect_type(tbl$tcr_cdr3, "list")
     expect_equal(tbl$tcr_cdr3[[1]], c("CASS1A", "CASS1B"))
 
-    # SplitDataFrameList becomes a base list-column of DFrames
+    # SplitDataFrameList becomes a base list-column of tibbles (including empty entries)
     expect_type(tbl$tcr_table, "list")
+    expect_s3_class(tbl$tcr_table[[2]], "tbl_df")
     expect_equal(tbl$tcr_table[[2]]$cdr3, "CASS2")
+    expect_s3_class(tbl$tcr_table[[3]], "tbl_df")
+    expect_equal(nrow(tbl$tcr_table[[3]]), 0L)
 
     # Nested DFrame is preserved as a nested tibble (not flattened with dotted names)
     expect_s3_class(tbl$tcr_nested, "tbl_df")

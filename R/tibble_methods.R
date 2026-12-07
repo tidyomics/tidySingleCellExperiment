@@ -19,6 +19,20 @@ coldata_to_tibble <- function(cd, cell_col = NULL, .name_repair = "check_unique"
     cols <- lapply(as.list(cd), function(col) {
         if (methods::is(col, "DFrame") || methods::is(col, "DataFrame")) {
             coldata_to_tibble(col, cell_col = NULL, .name_repair = .name_repair)
+        } else if (methods::is(col, "SplitDataFrameList")) {
+            if (length(col) == 0L) {
+                list()
+            } else {
+                tryCatch({
+                    flat <- unlist(col, use.names = FALSE)
+                    flat_tbl <- coldata_to_tibble(flat, cell_col = NULL, .name_repair = .name_repair)
+                    out <- vctrs::vec_chop(flat_tbl, sizes = S4Vectors::elementNROWS(col))
+                    if (!is.null(names(col))) {
+                        names(out) <- names(col)
+                    }
+                    out
+                }, error = function(e) as.list(col))
+            }
         } else if (methods::is(col, "List")) {
             tryCatch(
                 as.list(col),
