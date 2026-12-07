@@ -1,6 +1,12 @@
 \name{NEWS}
 \title{News for Package \pkg{tidySingleCellExperiment}}
 
+\section{Changes in version 1.20.3}{
+\itemize{
+    \item Fixed \code{as_tibble()} for \code{SingleCellExperiment} objects with nested \code{DataFrame}, \code{List}, \code{GRanges}, or \code{Rle} columns in \code{colData}, avoiding coercion errors through \code{S4Vectors::as.data.frame()}.
+    \item Added unit tests for nested \code{colData} types, existing \code{.cell} columns, and unnamed/empty \code{SingleCellExperiment} objects.
+}}
+
 \section{Changes in version 1.20.2}{
 \itemize{
     \item Fixed \code{.by} grouping in \code{slice()} for \code{SingleCellExperiment} objects (properly embracing \code{.by}, exposing \code{.cell}, and subsetting by integer row indices).
