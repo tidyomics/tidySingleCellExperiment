@@ -1,6 +1,12 @@
 \name{NEWS}
 \title{News for Package \pkg{tidySingleCellExperiment}}
 
+\section{Changes in version 1.20.2}{
+\itemize{
+    \item Fixed \code{.by} grouping in \code{slice()} for \code{SingleCellExperiment} objects (properly embracing \code{.by}, exposing \code{.cell}, and subsetting by integer row indices).
+    \item Added unit tests verifying \code{.by}/\code{by} grouping across \code{slice()}, \code{slice_*()}, \code{mutate()}, \code{filter()}, and \code{summarise()}.
+}}
+
 \section{Changes in version 1.19.2, Bioconductor 3.22 Release}{
 \itemize{
     \item Soft deprecated \code{bind_rows()} in favor of \code{append_samples()} from ttservice.
