@@ -174,6 +174,14 @@ setMethod("aggregate_cells", "SingleCellExperiment", function(.data,
         assays(.data) <- assays(.data)[assays]
     }
 
+    safe_assay_names <- get_safe_assay_names(.data)
+    if (length(safe_assay_names) == 0L) {
+        stop("tidySingleCellExperiment says:",
+            " there are no assays in the",
+            " source SingleCellExperiment.")
+    }
+    assayNames(.data) <- safe_assay_names
+
 
     grouping_factor =
       .data |>
@@ -228,7 +236,7 @@ setMethod("aggregate_cells", "SingleCellExperiment", function(.data,
         as_SummarizedExperiment(
             .sample=.sample,
             .transcript=.feature,
-            .abundance=!!as.symbol(names(.data@assays))
+            .abundance=tidyselect::all_of(safe_assay_names)
           )
     
     new_col_data = 
