@@ -9,6 +9,10 @@ always_allow_html: true
 <!-- badges: end -->
 
 ```{r echo=FALSE}
+# Absolute URLs so figures render on GitHub and the pkgdown site (see #109)
+knitr::opts_knit$set(
+  base.url = "https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/"
+)
 knitr::opts_chunk$set(fig.path = "inst/extdata/readme_figures/")
 ```
 
@@ -185,7 +189,7 @@ Here we plot abundance of two features for each group.
 
 ```{r}
 pbmc_small_polished |>
-    join_features(features=c("HLA-DRA", "LYZ")) |>
+    join_features(features=c("HLA-DRA", "LYZ"), shape="long") |>
     ggplot(aes(groups, .abundance_counts + 1, fill=groups)) +
     geom_boxplot(outlier.shape=NA) +
     geom_jitter(aes(size=nCount_RNA), alpha=0.5, width=0.2) +
@@ -265,7 +269,7 @@ marker_genes <-
 
 # Plot heatmap
 pbmc_small_cluster |>
-    join_features(features=marker_genes) |>
+    join_features(features=marker_genes, shape="long") |>
     group_by(label) |>
     heatmap(.feature, .cell, .abundance_counts, .scale="column")
 ```
@@ -294,7 +298,7 @@ pbmc_small_UMAP |>
 ```
 
 
-![plotly screenshot](inst/extdata/plotly.png)
+![plotly screenshot](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/plotly.png)
 
 # Cell type prediction
 
