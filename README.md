@@ -258,7 +258,7 @@ pbmc_small_polished |>
 
     ## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
 
-![](inst/extdata/readme_figures/plot1-1.png)<!-- -->
+![](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/readme_figures/plot1-1.png)<!-- -->
 
 Here we plot total features per cell.
 
@@ -270,7 +270,7 @@ pbmc_small_polished |>
     custom_theme
 ```
 
-![](inst/extdata/readme_figures/plot2-1.png)<!-- -->
+![](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/readme_figures/plot2-1.png)<!-- -->
 
 Here we plot abundance of two features for each group.
 
@@ -286,7 +286,7 @@ pbmc_small_polished |>
 
     ## tidySingleCellExperiment says: join_features produces duplicate cell names to accomadate the long data format. For this reason, a data frame is returned for independent data analysis. Assay feature abundance is appended as .abundance_counts and .abundance_logcounts.
 
-![](inst/extdata/readme_figures/unnamed-chunk-12-1.png)<!-- -->
+![](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/readme_figures/unnamed-chunk-12-1.png)<!-- -->
 
 # Preprocess the dataset
 
@@ -354,7 +354,7 @@ pbmc_small_pca |>
     ##   method from   
     ##   +.gg   ggplot2
 
-![](inst/extdata/readme_figures/pc_plot-1.png)<!-- -->
+![](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/readme_figures/pc_plot-1.png)<!-- -->
 
 # Identify clusters
 
@@ -448,7 +448,7 @@ pbmc_small_cluster |>
     ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
     ## generated.
 
-![](inst/extdata/readme_figures/unnamed-chunk-13-1.png)<!-- -->
+![](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/readme_figures/unnamed-chunk-13-1.png)<!-- -->
 
 # Reduce dimensions
 
@@ -596,7 +596,7 @@ pbmc_small_cell_type |>
 
     ## tidySingleCellExperiment says: A data frame is returned for independent data analysis.
 
-![](inst/extdata/readme_figures/unnamed-chunk-17-1.png)<!-- -->
+![](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/readme_figures/unnamed-chunk-17-1.png)<!-- -->
 
 We can easily plot gene correlation per cell category, adding
 multi-layer annotations.
@@ -623,7 +623,7 @@ pbmc_small_cell_type |>
     ## returned with the old-style vocabulary (cell), however, we suggest to update
     ## your workflow to reflect the new vocabulary (.cell).
 
-![](inst/extdata/readme_figures/unnamed-chunk-18-1.png)<!-- -->
+![](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/readme_figures/unnamed-chunk-18-1.png)<!-- -->
 
 # Nested analyses
 
@@ -703,7 +703,7 @@ pbmc_small_nested_reanalysed |>
     custom_theme
 ```
 
-![](inst/extdata/readme_figures/unnamed-chunk-21-1.png)<!-- -->
+![](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/readme_figures/unnamed-chunk-21-1.png)<!-- -->
 
 We can perform a large number of functional analyses on data subsets.
 For example, we can identify intra-sample cell-cell interactions using
