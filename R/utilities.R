@@ -116,18 +116,24 @@ get_safe_assay_names <- function(.data, warn = TRUE) {
     if (is.null(nms)) {
         nms <- character(n_assays)
     }
-    existing <- nms[-missing_idx]
-    for (idx in missing_idx) {
-        candidate <- paste0("assay", idx)
-        suffix <- 1L
-        while (candidate %in% existing) {
-            candidate <- paste0("assay", idx, "_", suffix)
-            suffix <- suffix + 1L
+
+    next_unique_name <- function(base, existing, suffix = 0L) {
+        candidate <- if (suffix == 0L) base else paste0(base, "_", suffix)
+        if (candidate %in% existing) {
+            next_unique_name(base, existing, suffix + 1L)
+        } else {
+            candidate
         }
-        nms[idx] <- candidate
-        existing <- c(existing, candidate)
     }
-    nms
+
+    purrr::reduce(
+        missing_idx,
+        function(acc, idx) {
+            acc[idx] <- next_unique_name(paste0("assay", idx), acc[-idx])
+            acc
+        },
+        .init = nms
+    )
 }
 
 #' @keywords internal
