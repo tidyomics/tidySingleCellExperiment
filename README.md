@@ -98,7 +98,7 @@ pbmc_small
 ```
 
     ## # A SingleCellExperiment-tibble abstraction: 80 × 17
-    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts[0m
+    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts | altExpNames=NULL[0m
     ##    .cell orig.ident nCount_RNA nFeature_RNA RNA_snn_res.0.8 letter.idents groups
     ##    <chr> <fct>           <dbl>        <int> <fct>           <fct>         <chr> 
     ##  1 ATGC… SeuratPro…         70           47 0               A             g2    
@@ -192,7 +192,7 @@ pbmc_small_polished |>
 ```
 
     ## # A SingleCellExperiment-tibble abstraction: 80 × 18
-    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts[0m
+    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts | altExpNames=NULL[0m
     ##    .cell sample orig.ident nCount_RNA nFeature_RNA RNA_snn_res.0.8 letter.idents
     ##    <chr> <chr>  <fct>           <dbl>        <int> <fct>           <fct>        
     ##  1 ATGC… sampl… SeuratPro…         70           47 0               A            
@@ -241,7 +241,7 @@ custom_theme <-
 
     ## Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.
     ## ℹ Please use the `linewidth` argument instead.
-    ## This warning is displayed once every 8 hours.
+    ## This warning is displayed once per session.
     ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
     ## generated.
 
@@ -276,7 +276,7 @@ Here we plot abundance of two features for each group.
 
 ``` r
 pbmc_small_polished |>
-    join_features(features=c("HLA-DRA", "LYZ")) |>
+    join_features(features=c("HLA-DRA", "LYZ"), shape="long") |>
     ggplot(aes(groups, .abundance_counts + 1, fill=groups)) +
     geom_boxplot(outlier.shape=NA) +
     geom_jitter(aes(size=nCount_RNA), alpha=0.5, width=0.2) +
@@ -300,7 +300,20 @@ variable_genes <-
     pbmc_small_polished |>
     modelGeneVar() |>
     getTopHVGs(prop=0.1)
+```
 
+    ## Warning in getTopHVGs(modelGeneVar(pbmc_small_polished), prop = 0.1): 'getTopHVGs' is deprecated.
+    ## Use 'scrapper::chooseHighlyVariableGenes' instead.
+    ## See help("Deprecated")
+
+    ## Warning in fitTrendVar(fm, fv, ...): 'fitTrendVar' is deprecated.
+    ## Use 'scrapper::fitVarianceTrend' instead.
+    ## See help("Deprecated")
+
+    ## Warning in combineBlocks(collected, method = method, equiweight = equiweight, : 'combineBlocks' is deprecated.
+    ## See help("Deprecated")
+
+``` r
 # Perform PCA with scater
 pbmc_small_pca <-
     pbmc_small_polished |>
@@ -319,7 +332,7 @@ pbmc_small_pca
 ```
 
     ## # A SingleCellExperiment-tibble abstraction: 80 × 18
-    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts[0m
+    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts | altExpNames=NULL[0m
     ##    .cell orig.ident nCount_RNA nFeature_RNA RNA_snn_res.0.8 letter.idents groups
     ##    <chr> <fct>           <dbl>        <int> <fct>           <fct>         <chr> 
     ##  1 ATGC… SeuratPro…         70           47 0               A             g2    
@@ -350,10 +363,6 @@ pbmc_small_pca |>
     custom_theme
 ```
 
-    ## Registered S3 method overwritten by 'GGally':
-    ##   method from   
-    ##   +.gg   ggplot2
-
 ![](https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/readme_figures/pc_plot-1.png)<!-- -->
 
 # Identify clusters
@@ -370,13 +379,19 @@ colLabels(pbmc_small_cluster) <-
     igraph::cluster_walktrap() %$%
     membership |>
     as.factor()
+```
 
+    ## Warning in .buildSNNGraph(reducedDim(x, use.dimred), d = NA, transposed = TRUE, : 'buildSNNGraph' is deprecated.
+    ## Use 'bluster::makeSNNGraph' instead.
+    ## See help("Deprecated")
+
+``` r
 # Reorder columns
 pbmc_small_cluster |> select(label, everything())
 ```
 
     ## # A SingleCellExperiment-tibble abstraction: 80 × 19
-    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts[0m
+    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts | altExpNames=NULL[0m
     ##    .cell  label orig.ident nCount_RNA nFeature_RNA RNA_snn_res.0.8 letter.idents
     ##    <chr>  <fct> <fct>           <dbl>        <int> <fct>           <fct>        
     ##  1 ATGCC… 2     SeuratPro…         70           47 0               A            
@@ -430,10 +445,23 @@ marker_genes <-
         head(10) |>
         rownames()) |>
     unlist()
+```
 
+    ## Warning in .findMarkers(assay(x, i = assay.type), ...): 'findMarkers' is deprecated.
+    ## Use 'scrapper::scoreMarkers.se' instead.
+    ## See help("Deprecated")
+
+    ## Warning in .local(x, ...): 'pairwiseTTests' is deprecated.
+    ## See help("Deprecated")
+
+    ## Warning in combineMarkers(fit$statistics, fit$pairs, pval.type = pval.type, : 'combineMarkers' is deprecated.
+    ## Use 'scrapper::summarizeEffects' instead.
+    ## See help("Deprecated")
+
+``` r
 # Plot heatmap
 pbmc_small_cluster |>
-    join_features(features=marker_genes) |>
+    join_features(features=marker_genes, shape="long") |>
     group_by(label) |>
     heatmap(.feature, .cell, .abundance_counts, .scale="column")
 ```
@@ -442,9 +470,21 @@ pbmc_small_cluster |>
 
     ## tidyHeatmap says: (once per session) from release 1.7.0 the scaling is set to "none" by default. Please use scale = "row", "column" or "both" to apply scaling
 
+    ## tidyHeatmap says: If you use tidyHeatmap for scientific research, please cite: Mangiola, S. and Papenfuss, A.T., 2020. 'tidyHeatmap: an R package for modular heatmap production based on tidy principles.' Journal of Open Source Software. doi:10.21105/joss.02472.
+    ## This message is displayed once per session.
+
     ## Warning: The `.scale` argument of `heatmap()` is deprecated as of tidyHeatmap 1.7.0.
     ## ℹ Please use scale (without dot prefix) instead: heatmap(scale = ...)
-    ## This warning is displayed once every 8 hours.
+    ## This warning is displayed once per session.
+    ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+    ## generated.
+
+    ## Warning: `when()` was deprecated in purrr 1.0.0.
+    ## ℹ Please use `if` instead.
+    ## ℹ The deprecated feature was likely used in the tidyHeatmap package.
+    ##   Please report the issue at
+    ##   <https://github.com/stemangiola/tidyHeatmap/issues>.
+    ## This warning is displayed once per session.
     ## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
     ## generated.
 
@@ -475,7 +515,9 @@ pbmc_small_UMAP |>
 ```
 
 <figure>
-<img src="https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/plotly.png" alt="plotly screenshot" />
+<img
+src="https://raw.githubusercontent.com/tidyomics/tidySingleCellExperiment/master/inst/extdata/plotly.png"
+alt="plotly screenshot" />
 <figcaption aria-hidden="true">plotly screenshot</figcaption>
 </figure>
 
@@ -530,7 +572,7 @@ pbmc_small_cell_type |>
     ## your workflow to reflect the new vocabulary (.cell).
 
     ## # A SingleCellExperiment-tibble abstraction: 80 × 23
-    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts[0m
+    ## # [90mFeatures=230 | Cells=80 | Assays=counts, logcounts | altExpNames=NULL[0m
     ##    cell          first.labels orig.ident nCount_RNA nFeature_RNA RNA_snn_res.0.8
     ##    <chr>         <chr>        <fct>           <dbl>        <int> <fct>          
     ##  1 ATGCCAGAACGA… CD4+ T-cells SeuratPro…         70           47 0              
