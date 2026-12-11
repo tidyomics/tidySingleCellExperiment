@@ -83,6 +83,62 @@ drop_class <- function(var, name) {
 #' @importFrom stats setNames
 #' @importFrom SummarizedExperiment assay assayNames
 #'
+#' Return valid assay names, substituting fallback names for unnamed assays
+#'
+#' @keywords internal
+#' @importFrom SummarizedExperiment assays assayNames
+#' @noRd
+get_safe_assay_names <- function(.data, warn = TRUE) {
+    n_assays <- length(assays(.data))
+    if (n_assays == 0L) {
+        return(character(0))
+    }
+
+    nms <- assayNames(.data)
+    missing_idx <- if (is.null(nms)) {
+        seq_len(n_assays)
+    } else {
+        which(is.na(nms) | !nzchar(nms))
+    }
+
+    if (length(missing_idx) == 0L) {
+        return(nms)
+    }
+
+    if (isTRUE(warn)) {
+        warning(
+            "tidySingleCellExperiment says: some assays are unnamed; ",
+            "using fallback names (e.g. 'assay1').",
+            call. = FALSE
+        )
+    }
+
+    if (is.null(nms)) {
+        nms <- character(n_assays)
+    }
+
+    next_unique_name <- function(base, existing, suffix = 0L) {
+        candidate <- if (suffix == 0L) base else paste0(base, "_", suffix)
+        if (candidate %in% existing) {
+            next_unique_name(base, existing, suffix + 1L)
+        } else {
+            candidate
+        }
+    }
+
+    purrr::reduce(
+        missing_idx,
+        function(acc, idx) {
+            acc[idx] <- next_unique_name(paste0("assay", idx), acc[-idx])
+            acc
+        },
+        .init = nms
+    )
+}
+
+#' @keywords internal
+#' @importFrom SummarizedExperiment assay assayNames
+#'
 #' @param .data A `tidySingleCellExperiment`
 #' @param features A character
 #' @param all A boolean
@@ -97,6 +153,17 @@ get_abundance_sc_wide <- function(.data,
 
     # Solve CRAN warnings
     . <- NULL
+
+    if (length(assays(.data)) == 0L) {
+        stop("tidySingleCellExperiment says:",
+            " there are no assays in the",
+            " source SingleCellExperiment.")
+    }
+
+    if (is.null(assay) || (is.character(assay) && (is.na(assay) || !nzchar(assay)))) {
+        get_safe_assay_names(.data)
+        assay <- length(assays(.data))
+    }
 
     # For SCE there is not filed for variable features
     variable_feature <- c()
@@ -183,11 +250,12 @@ get_abundance_sc_long <- function(.data,
         variable_genes <- NULL
     }
 
-    # Check that I have assay names
-    if (!length(assayNames(.data)))
+    # Check that there is at least one assay and resolve any missing names
+    if (!length(assays(.data)))
         stop("tidySingleCellExperiment says:",
-            " there are no assay names in the",
+            " there are no assays in the",
             " source SingleCellExperiment.")
+    safe_assay_names <- get_safe_assay_names(.data)
 
     if (!is.null(variable_genes)) {
         gs <- variable_genes
@@ -204,7 +272,7 @@ get_abundance_sc_long <- function(.data,
     assays(.data) %>%
         as.list() %>%
         # Take active assay
-        map2(assayNames(.data), ~ {
+        map2(safe_assay_names, ~ {
             # Subset specified features
             .x <- .x[gs, , drop=FALSE]
             # Replace 0 with NA

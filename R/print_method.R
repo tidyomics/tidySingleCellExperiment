@@ -70,7 +70,7 @@ print.SingleCellExperiment <- function(x, ..., n=NULL, width=NULL) {
         as_tibble(n_dimensions_to_return=5) |>
         new_data_frame(class=c("tidySingleCellExperiment", "tbl")) %>%
         add_attr(nrow(x), "number_of_features") %>%
-        add_attr(assayNames(x), "assay_names") %>%
+        add_attr(get_safe_assay_names(x, warn = FALSE), "assay_names") %>%
         add_attr(altExpNames(x), "altExpNames") %>%
         print()
     
