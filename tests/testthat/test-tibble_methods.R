@@ -90,13 +90,22 @@ test_that("as_tibble() handles 0-cell SCE, existing .cell colData, and GRanges c
     expect_s3_class(tbl_dup, "tbl_df")
     expect_equal(tbl_dup$.cell, colnames(sce_dup))
 
-    # GRanges S4 column inside colData converts cleanly without as.list() error
+    # GRanges S4 column (including duplicate names) converts cleanly to nested tibble
     sce_gr <- pbmc_small[, 1:5]
-    colData(sce_gr)$region <- GenomicRanges::GRanges("chr1", IRanges::IRanges(1:5, width = 10))
+    gr <- GenomicRanges::GRanges("chr1", IRanges::IRanges(1:5, width = 10))
+    names(gr) <- rep("dup", 5)
+    colData(sce_gr)$region <- gr
     tbl_gr <- as_tibble(sce_gr)
     expect_s3_class(tbl_gr, "tbl_df")
     expect_s3_class(tbl_gr$region, "tbl_df")
     expect_true(all(c("seqnames", "start", "end") %in% colnames(tbl_gr$region)))
+
+    # Factor Rle preserves factor levels
+    sce_rle <- pbmc_small[, 1:5]
+    colData(sce_rle)$rle_fct <- S4Vectors::Rle(factor(c("a", "a", "b", "b", "a")))
+    tbl_rle <- as_tibble(sce_rle)
+    expect_s3_class(tbl_rle$rle_fct, "factor")
+    expect_equal(levels(tbl_rle$rle_fct), c("a", "b"))
 
     # 2D sparse S4 matrix inside colData preserves row count
     sce_sm <- pbmc_small[, 1:5]
