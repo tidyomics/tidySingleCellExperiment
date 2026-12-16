@@ -1,6 +1,12 @@
 \name{NEWS}
 \title{News for Package \pkg{tidySingleCellExperiment}}
 
+\section{Changes in version 1.20.3}{
+\itemize{
+    \item Sped up and fixed \code{as_tibble()} for \code{SingleCellExperiment} objects with nested \code{DataFrame}, \code{SplitDataFrameList}, \code{List}, \code{GRanges}, \code{Rle}, or sparse matrix columns in \code{colData}, avoiding slow coercion through \code{S4Vectors::as.data.frame()} and per-element S4 allocation.
+    \item Added unit tests for nested \code{colData} types, existing \code{.cell} columns, and unnamed/empty \code{SingleCellExperiment} objects.
+}}
+
 \section{Changes in version 1.20.2}{
 \itemize{
     \item Fixed \code{.by} grouping in \code{slice()} for \code{SingleCellExperiment} objects (properly embracing \code{.by}, exposing \code{.cell}, and subsetting by integer row indices).
