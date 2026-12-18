@@ -129,50 +129,81 @@ tidy.SingleCellExperiment <- function(x, ...) {
 #' @examples
 #' data(pbmc_small)
 #' pbmc_small_pseudo_bulk <- pbmc_small |>
-#'   aggregate_cells(c(groups, ident), assays="counts")
+#'   aggregate_cells(.by = c(groups, ident), assays = "counts")
+#'
+#' @usage \S4method{aggregate_cells}{SingleCellExperiment}(.data, .sample = NULL,
+#'   slot = "data", assays = NULL, aggregation_function = Matrix::rowSums,
+#'   .by = NULL, ...)
+#'
+#' @param .by Grouping columns (tidyverse-style).
+#' @param .sample \lifecycle{soft-deprecated} Use `.by` instead.
 #'
 #' @references
 #' Hutchison, W.J., Keyes, T.J., The tidyomics Consortium. et al. The tidyomics ecosystem: enhancing omic data analyses. Nat Methods 21, 1166–1170 (2024). https://doi.org/10.1038/s41592-024-02299-2
-#' 
-#' @importFrom rlang enquo
-#' @importFrom magrittr "%>%"
-#' @importFrom tibble enframe
+#'
+#' @return A `SummarizedExperiment` object with aggregated assays,
+#'   preserving `rowData` and aggregated `colData`.
+#'
+#' @importFrom lifecycle deprecate_soft
 #' @importFrom Matrix rowSums
 #' @importFrom ttservice aggregate_cells
+#' @importFrom SummarizedExperiment SummarizedExperiment
 #' @importFrom SummarizedExperiment assays
-#' @importFrom SummarizedExperiment assays<-
+#' @importFrom SummarizedExperiment assay
 #' @importFrom SummarizedExperiment assayNames
+#' @importFrom SummarizedExperiment assayNames<-
 #' @importFrom SummarizedExperiment rowData
-#' @importFrom SummarizedExperiment rowData<-
-#' @importFrom stringr str_remove
-#' @importFrom dplyr group_split
-#' @importFrom dplyr select
-#' @importFrom tidyr pivot_wider
-#' @importFrom tidyr unite
-#' @importFrom dplyr mutate
-#' @importFrom dplyr pull
-#' @importFrom dplyr left_join
-#' @importFrom tidyr unnest
-#' @importFrom S4Vectors DataFrame
-#' @importFrom methods as
-#'
+#' @importFrom SummarizedExperiment colData
 #'
 setMethod("aggregate_cells", "SingleCellExperiment", function(.data,
     .sample=NULL, slot="data", assays=NULL,
     aggregation_function=Matrix::rowSums,
+    .by=NULL,
     ...) {
 
-    # Fix NOTEs
-    feature <- NULL
-    .feature <- NULL
-    my_id_to_split_by___ <- NULL
-    assay_name <- NULL
-    .sample <- enquo(.sample)
+    # Capture the grouping columns as written by the user. enquo() follows
+    # the promises through S4 dispatch, so no call-stack inspection is needed
+    by_quo <- rlang::enquo(.by)
+    sample_quo <- rlang::enquo(.sample)
 
-    # Subset only wanted assays
-    if (!is.null(assays)) {
-        assays(.data) <- assays(.data)[assays]
+    # S4 forwards .sample to its internal .local() wrapper as the bare symbol
+    # `.sample`, so read the expression the user wrote from the method's frame
+    method_frame <- parent.frame()
+    if (identical(rlang::quo_get_expr(sample_quo), quote(.sample))) {
+        sample_expr <- eval(quote(substitute(.sample)), method_frame)
+        sample_quo <- rlang::new_quosure(sample_expr, method_frame)
     }
+
+    # The environment aggregate_cells() was called from; lifecycle uses it to
+    # decide whether the deprecated call comes from the user. The number of
+    # frames between here and the user varies (S4 dispatch, testthat), so find
+    # the frame of the aggregate_cells() generic and take its caller
+    user_env <- parent.frame()
+    for (frame_id in rev(seq_len(sys.nframe()))) {
+        frame_function <- sys.function(frame_id)
+        if (methods::is(frame_function, "standardGeneric") &&
+            identical(frame_function@generic[[1L]], "aggregate_cells")) {
+            user_env <- sys.frame(sys.parents()[frame_id])
+            break
+        }
+    }
+
+    if (!rlang::quo_is_null(by_quo)) {
+        grouping_quo <- by_quo
+    } else if (!rlang::quo_is_null(sample_quo)) {
+        # .sample (named or positional) is the deprecated way to group
+        lifecycle::deprecate_soft(
+            "1.20.2",
+            "aggregate_cells(.sample=)",
+            "aggregate_cells(.by=)",
+            user_env = user_env
+        )
+        grouping_quo <- sample_quo
+    } else {
+        stop("`.by` must be specified.", call.=FALSE)
+    }
+
+    grouping_cols <- quosure_column_names(grouping_quo)
 
     safe_assay_names <- get_safe_assay_names(.data)
     if (length(safe_assay_names) == 0L) {
@@ -182,80 +213,50 @@ setMethod("aggregate_cells", "SingleCellExperiment", function(.data,
     }
     assayNames(.data) <- safe_assay_names
 
+    use_assays <- if (is.null(assays)) assayNames(.data) else assays
+    if (!all(use_assays %in% assayNames(.data))) {
+        stop("assays not found in object", call.=FALSE)
+    }
 
-    grouping_factor =
-      .data |>
-      colData() |>
-      as_tibble() |>
-      select(!!.sample) |>
-      suppressMessages() |>
-      unite("my_id_to_split_by___", !!.sample, sep = "___") |>
-      pull(my_id_to_split_by___) |>
-      as.factor()
+    if (!identical(aggregation_function, Matrix::rowSums)) {
+        stop(
+            "Only Matrix::rowSums is supported as aggregation_function.",
+            call.=FALSE
+        )
+    }
 
-    list_count_cells = table(grouping_factor) |> as.list()
+    ids <- colData(.data)[, grouping_cols, drop=FALSE]
 
-    # New method
-    list_assays =
-      .data |>
-      assays() |>
-      as.list() |>
-      map(~ .x |> splitColData(grouping_factor)) |>
-      unlist(recursive=FALSE)
+    check_and_install_packages("scrapper")
 
-    list_assays =
-      list_assays |>
-      map2(names(list_assays), ~ {
-        # Get counts
-        .x %>%
-          aggregation_function(na.rm=TRUE) %>%
-          enframe(
-            name =".feature",
-            value="x") %>% # sprintf("%s", .y)) %>%
+    aggregated_assays <- list()
+    aggregated_col_data <- NULL
 
-          # In case we don't have rownames
-          mutate(.feature=as.character(.feature))
-      }) |>
-      enframe(name = ".sample") |>
+    for (i in seq_along(use_assays)) {
+        at <- use_assays[[i]]
+        agg <- scrapper::aggregateAcrossCells.se(
+            .data,
+            factors=ids,
+            assay.type=at,
+            output.prefix="",
+            counts.name=if (i == 1L) "ncells" else NULL
+        )
+        aggregated_assays[[at]] <- assay(agg, "sums")
+        if (i == 1L) {
+            aggregated_col_data <- colData(agg)
+        }
+    }
 
-      # Clean groups
-      mutate(assay_name = assayNames(!!.data) |> rep(each=length(levels(grouping_factor)))) |>
-      mutate(.sample = .sample |> str_remove(assay_name) |> str_remove("\\.")) |>
-      group_split(.sample) |>
-      map(~ .x |>  unnest(value) |> pivot_wider(names_from = assay_name, values_from = x) ) |>
+    if (anyDuplicated(colnames(aggregated_col_data))) {
+        aggregated_col_data <- aggregated_col_data[, !duplicated(colnames(aggregated_col_data)), drop=FALSE]
+    }
+    if ("ncells" %in% colnames(aggregated_col_data)) {
+        colnames(aggregated_col_data)[colnames(aggregated_col_data) == "ncells"] <- ".aggregated_cells"
+    }
 
-      # Add cell count
-      map2(
-        list_count_cells,
-        ~ .x |> mutate(.aggregated_cells = .y)
-      )
-
-    aggregated_sce = 
-      do.call(rbind, list_assays) |>
-
-        as_SummarizedExperiment(
-            .sample=.sample,
-            .transcript=.feature,
-            .abundance=tidyselect::all_of(safe_assay_names)
-          )
-    
-    new_col_data = 
-      .data |>
-      colData() |>
-      as_tibble() |>
-      subset(!!.sample) |>
-      unite("my_id_to_split_by___", !!.sample, remove=FALSE, sep = "___") 
-    
-    new_col_data = new_col_data |> DataFrame(row.names = new_col_data$my_id_to_split_by___) |> _[,-1,drop=FALSE]
-    
-    colData(aggregated_sce) = 
-      colData(aggregated_sce) |> 
-      cbind(
-        new_col_data[match(rownames(colData(aggregated_sce)), rownames(new_col_data)),,drop=FALSE]
-      )
-    
-    rowData(aggregated_sce)  = rowData(.data)
-    
-    aggregated_sce
-    
+    SummarizedExperiment::SummarizedExperiment(
+        assays=aggregated_assays,
+        rowData=rowData(.data),
+        colData=aggregated_col_data
+    )
 })
