@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">tidySingleCellExperiment</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.20.3</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.1</span>
       </span>
     </div>
 
@@ -395,10 +395,7 @@
 <span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a></span>
 <span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a><span class="do">## Warning in (function (A, nv = 5, nu = nv, maxit = 1000, work = nv + 16, :</span></span>
 <span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a><span class="do">## You're computing too large a percentage of total singular values, use a</span></span>
-<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a><span class="do">## standard svd instead.</span></span>
-<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a></span>
-<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a><span class="do">## Warning in (function (A, nv = 5, nu = nv, maxit = 1000, work = nv + 16, : did</span></span>
-<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a><span class="do">## not converge--results might be invalid!; try increasing maxit or work</span></span></code></pre></div>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a><span class="do">## standard svd instead.</span></span></code></pre></div>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pbmc_small_pca</span></span></code></pre></div>
 <div class="sourceCode" id="cb27"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="do">##  [90m# A SingleCellExperiment-tibble abstraction: 80 × 18 [39m</span></span>
@@ -453,16 +450,16 @@
 <span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a><span class="do">##  [90m#  [90mFeatures=230 | Cells=80 | Assays=counts, logcounts | altExpNames=NULL [0m [39m</span></span>
 <span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a><span class="do">##    .cell  label orig.ident nCount_RNA nFeature_RNA RNA_snn_res.0.8 letter.idents</span></span>
 <span id="cb32-4"><a href="#cb32-4" tabindex="-1"></a><span class="do">##     [3m [90m&lt;chr&gt; [39m [23m   [3m [90m&lt;fct&gt; [39m [23m  [3m [90m&lt;fct&gt; [39m [23m            [3m [90m&lt;dbl&gt; [39m [23m         [3m [90m&lt;int&gt; [39m [23m  [3m [90m&lt;fct&gt; [39m [23m            [3m [90m&lt;fct&gt; [39m [23m        </span></span>
-<span id="cb32-5"><a href="#cb32-5" tabindex="-1"></a><span class="do">##  [90m 1 [39m ATGCC… 1     SeuratPro…         70           47 0               A            </span></span>
-<span id="cb32-6"><a href="#cb32-6" tabindex="-1"></a><span class="do">##  [90m 2 [39m CATGG… 1     SeuratPro…         85           52 0               A            </span></span>
-<span id="cb32-7"><a href="#cb32-7" tabindex="-1"></a><span class="do">##  [90m 3 [39m GAACC… 1     SeuratPro…         87           50 1               B            </span></span>
+<span id="cb32-5"><a href="#cb32-5" tabindex="-1"></a><span class="do">##  [90m 1 [39m ATGCC… 2     SeuratPro…         70           47 0               A            </span></span>
+<span id="cb32-6"><a href="#cb32-6" tabindex="-1"></a><span class="do">##  [90m 2 [39m CATGG… 2     SeuratPro…         85           52 0               A            </span></span>
+<span id="cb32-7"><a href="#cb32-7" tabindex="-1"></a><span class="do">##  [90m 3 [39m GAACC… 2     SeuratPro…         87           50 1               B            </span></span>
 <span id="cb32-8"><a href="#cb32-8" tabindex="-1"></a><span class="do">##  [90m 4 [39m TGACT… 1     SeuratPro…        127           56 0               A            </span></span>
-<span id="cb32-9"><a href="#cb32-9" tabindex="-1"></a><span class="do">##  [90m 5 [39m AGTCA… 1     SeuratPro…        173           53 0               A            </span></span>
-<span id="cb32-10"><a href="#cb32-10" tabindex="-1"></a><span class="do">##  [90m 6 [39m TCTGA… 1     SeuratPro…         70           48 0               A            </span></span>
+<span id="cb32-9"><a href="#cb32-9" tabindex="-1"></a><span class="do">##  [90m 5 [39m AGTCA… 2     SeuratPro…        173           53 0               A            </span></span>
+<span id="cb32-10"><a href="#cb32-10" tabindex="-1"></a><span class="do">##  [90m 6 [39m TCTGA… 2     SeuratPro…         70           48 0               A            </span></span>
 <span id="cb32-11"><a href="#cb32-11" tabindex="-1"></a><span class="do">##  [90m 7 [39m TGGTA… 1     SeuratPro…         64           36 0               A            </span></span>
-<span id="cb32-12"><a href="#cb32-12" tabindex="-1"></a><span class="do">##  [90m 8 [39m GCAGC… 1     SeuratPro…         72           45 0               A            </span></span>
-<span id="cb32-13"><a href="#cb32-13" tabindex="-1"></a><span class="do">##  [90m 9 [39m GATAT… 1     SeuratPro…         52           36 0               A            </span></span>
-<span id="cb32-14"><a href="#cb32-14" tabindex="-1"></a><span class="do">##  [90m10 [39m AATGT… 1     SeuratPro…        100           41 0               A            </span></span>
+<span id="cb32-12"><a href="#cb32-12" tabindex="-1"></a><span class="do">##  [90m 8 [39m GCAGC… 2     SeuratPro…         72           45 0               A            </span></span>
+<span id="cb32-13"><a href="#cb32-13" tabindex="-1"></a><span class="do">##  [90m 9 [39m GATAT… 2     SeuratPro…         52           36 0               A            </span></span>
+<span id="cb32-14"><a href="#cb32-14" tabindex="-1"></a><span class="do">##  [90m10 [39m AATGT… 2     SeuratPro…        100           41 0               A            </span></span>
 <span id="cb32-15"><a href="#cb32-15" tabindex="-1"></a><span class="do">##  [90m# ℹ 70 more rows [39m</span></span>
 <span id="cb32-16"><a href="#cb32-16" tabindex="-1"></a><span class="do">##  [90m# ℹ 12 more variables: groups &lt;chr&gt;, RNA_snn_res.1 &lt;fct&gt;, file &lt;chr&gt;, [39m</span></span>
 <span id="cb32-17"><a href="#cb32-17" tabindex="-1"></a><span class="do">##  [90m#   sample &lt;chr&gt;, ident &lt;fct&gt;, PC1 &lt;dbl&gt;, PC2 &lt;dbl&gt;, PC3 &lt;dbl&gt;, PC4 &lt;dbl&gt;, [39m</span></span>
@@ -477,12 +474,12 @@
 <span id="cb34-3"><a href="#cb34-3" tabindex="-1"></a><span class="do">##  [90m# A tibble: 8 × 3 [39m</span></span>
 <span id="cb34-4"><a href="#cb34-4" tabindex="-1"></a><span class="do">##   groups label     n</span></span>
 <span id="cb34-5"><a href="#cb34-5" tabindex="-1"></a><span class="do">##    [3m [90m&lt;chr&gt; [39m [23m   [3m [90m&lt;fct&gt; [39m [23m  [3m [90m&lt;int&gt; [39m [23m</span></span>
-<span id="cb34-6"><a href="#cb34-6" tabindex="-1"></a><span class="do">##  [90m1 [39m g1     1        15</span></span>
-<span id="cb34-7"><a href="#cb34-7" tabindex="-1"></a><span class="do">##  [90m2 [39m g1     2        11</span></span>
+<span id="cb34-6"><a href="#cb34-6" tabindex="-1"></a><span class="do">##  [90m1 [39m g1     1        12</span></span>
+<span id="cb34-7"><a href="#cb34-7" tabindex="-1"></a><span class="do">##  [90m2 [39m g1     2        14</span></span>
 <span id="cb34-8"><a href="#cb34-8" tabindex="-1"></a><span class="do">##  [90m3 [39m g1     3        14</span></span>
 <span id="cb34-9"><a href="#cb34-9" tabindex="-1"></a><span class="do">##  [90m4 [39m g1     4         4</span></span>
-<span id="cb34-10"><a href="#cb34-10" tabindex="-1"></a><span class="do">##  [90m5 [39m g2     1        12</span></span>
-<span id="cb34-11"><a href="#cb34-11" tabindex="-1"></a><span class="do">##  [90m6 [39m g2     2         9</span></span>
+<span id="cb34-10"><a href="#cb34-10" tabindex="-1"></a><span class="do">##  [90m5 [39m g2     1        10</span></span>
+<span id="cb34-11"><a href="#cb34-11" tabindex="-1"></a><span class="do">##  [90m6 [39m g2     2        11</span></span>
 <span id="cb34-12"><a href="#cb34-12" tabindex="-1"></a><span class="do">##  [90m7 [39m g2     3        10</span></span>
 <span id="cb34-13"><a href="#cb34-13" tabindex="-1"></a><span class="do">##  [90m8 [39m g2     4         5</span></span></code></pre></div>
 <p>We can identify and visualise cluster markers combining SingleCellExperiment, tidyverse functions and tidyHeatmap [@mangiola2020tidyheatmap]</p>
@@ -611,19 +608,20 @@ plotly screenshot
 <span>    <span class="fu"><a href="reference/count.html">count</a></span><span class="op">(</span><span class="va">label</span>, <span class="va">first.labels</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb47"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a><span class="do">## tidySingleCellExperiment says: A data frame is returned for independent data analysis.</span></span>
 <span id="cb47-2"><a href="#cb47-2" tabindex="-1"></a></span>
-<span id="cb47-3"><a href="#cb47-3" tabindex="-1"></a><span class="do">##  [90m# A tibble: 10 × 3 [39m</span></span>
+<span id="cb47-3"><a href="#cb47-3" tabindex="-1"></a><span class="do">##  [90m# A tibble: 11 × 3 [39m</span></span>
 <span id="cb47-4"><a href="#cb47-4" tabindex="-1"></a><span class="do">##    label first.labels     n</span></span>
 <span id="cb47-5"><a href="#cb47-5" tabindex="-1"></a><span class="do">##     [3m [90m&lt;fct&gt; [39m [23m  [3m [90m&lt;chr&gt; [39m [23m         [3m [90m&lt;int&gt; [39m [23m</span></span>
-<span id="cb47-6"><a href="#cb47-6" tabindex="-1"></a><span class="do">##  [90m 1 [39m 1     B-cells         10</span></span>
-<span id="cb47-7"><a href="#cb47-7" tabindex="-1"></a><span class="do">##  [90m 2 [39m 1     CD4+ T-cells     8</span></span>
-<span id="cb47-8"><a href="#cb47-8" tabindex="-1"></a><span class="do">##  [90m 3 [39m 1     CD8+ T-cells     2</span></span>
-<span id="cb47-9"><a href="#cb47-9" tabindex="-1"></a><span class="do">##  [90m 4 [39m 1     Macrophages      1</span></span>
-<span id="cb47-10"><a href="#cb47-10" tabindex="-1"></a><span class="do">##  [90m 5 [39m 1     Monocytes        6</span></span>
-<span id="cb47-11"><a href="#cb47-11" tabindex="-1"></a><span class="do">##  [90m 6 [39m 2     CD8+ T-cells     8</span></span>
-<span id="cb47-12"><a href="#cb47-12" tabindex="-1"></a><span class="do">##  [90m 7 [39m 2     NK cells        12</span></span>
-<span id="cb47-13"><a href="#cb47-13" tabindex="-1"></a><span class="do">##  [90m 8 [39m 3     Macrophages      1</span></span>
-<span id="cb47-14"><a href="#cb47-14" tabindex="-1"></a><span class="do">##  [90m 9 [39m 3     Monocytes       23</span></span>
-<span id="cb47-15"><a href="#cb47-15" tabindex="-1"></a><span class="do">##  [90m10 [39m 4     Erythrocytes     9</span></span></code></pre></div>
+<span id="cb47-6"><a href="#cb47-6" tabindex="-1"></a><span class="do">##  [90m 1 [39m 1     CD4+ T-cells     2</span></span>
+<span id="cb47-7"><a href="#cb47-7" tabindex="-1"></a><span class="do">##  [90m 2 [39m 1     CD8+ T-cells     8</span></span>
+<span id="cb47-8"><a href="#cb47-8" tabindex="-1"></a><span class="do">##  [90m 3 [39m 1     NK cells        12</span></span>
+<span id="cb47-9"><a href="#cb47-9" tabindex="-1"></a><span class="do">##  [90m 4 [39m 2     B-cells         10</span></span>
+<span id="cb47-10"><a href="#cb47-10" tabindex="-1"></a><span class="do">##  [90m 5 [39m 2     CD4+ T-cells     6</span></span>
+<span id="cb47-11"><a href="#cb47-11" tabindex="-1"></a><span class="do">##  [90m 6 [39m 2     CD8+ T-cells     2</span></span>
+<span id="cb47-12"><a href="#cb47-12" tabindex="-1"></a><span class="do">##  [90m 7 [39m 2     Macrophages      1</span></span>
+<span id="cb47-13"><a href="#cb47-13" tabindex="-1"></a><span class="do">##  [90m 8 [39m 2     Monocytes        6</span></span>
+<span id="cb47-14"><a href="#cb47-14" tabindex="-1"></a><span class="do">##  [90m 9 [39m 3     Macrophages      1</span></span>
+<span id="cb47-15"><a href="#cb47-15" tabindex="-1"></a><span class="do">##  [90m10 [39m 3     Monocytes       23</span></span>
+<span id="cb47-16"><a href="#cb47-16" tabindex="-1"></a><span class="do">##  [90m11 [39m 4     Erythrocytes     9</span></span></code></pre></div>
 <p>We can easily reshape the data for building information-rich faceted plots.</p>
 <div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pbmc_small_cell_type</span> <span class="op">|&gt;</span></span>
