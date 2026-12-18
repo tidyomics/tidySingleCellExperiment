@@ -7,9 +7,9 @@
 <url><loc>/reference/add_class.html</loc></url>
 <url><loc>/reference/aggregate_cells.html</loc></url>
 <url><loc>/reference/anti_join.html</loc></url>
+<url><loc>/reference/append_samples.html</loc></url>
 <url><loc>/reference/arrange.html</loc></url>
 <url><loc>/reference/as_tibble.html</loc></url>
-<url><loc>/reference/bind_rows.html</loc></url>
 <url><loc>/reference/cell_type_df.html</loc></url>
 <url><loc>/reference/count.html</loc></url>
 <url><loc>/reference/distinct.html</loc></url>
@@ -47,6 +47,7 @@
 <url><loc>/reference/summarise.html</loc></url>
 <url><loc>/reference/tbl_format_header.html</loc></url>
 <url><loc>/reference/tidy.html</loc></url>
+<url><loc>/reference/tidySingleCellExperiment-package.html</loc></url>
 <url><loc>/reference/unite.html</loc></url>
 <url><loc>/reference/unnest.html</loc></url>
 </urlset>
