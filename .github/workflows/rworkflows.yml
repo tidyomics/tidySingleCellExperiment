@@ -39,6 +39,19 @@ jobs:
           cont: ~
           rspm: ~
     steps:
+    # alabaster.base (needed by celldex/scRNAseq) builds from source on macOS
+    # and links against OpenSSL, which Homebrew keeps off the default linker path
+    - name: Put Homebrew OpenSSL on the compiler paths (macOS)
+      if: runner.os == 'macOS'
+      run: |
+        brew list openssl@3 >/dev/null 2>&1 || brew install openssl@3
+        OPENSSL_PREFIX="$(brew --prefix openssl@3)"
+        echo "LIBRARY_PATH=${OPENSSL_PREFIX}/lib" >> "$GITHUB_ENV"
+        echo "CPATH=${OPENSSL_PREFIX}/include" >> "$GITHUB_ENV"
+        echo "PKG_CONFIG_PATH=${OPENSSL_PREFIX}/lib/pkgconfig" >> "$GITHUB_ENV"
+        mkdir -p ~/.R
+        echo "LDFLAGS += -L${OPENSSL_PREFIX}/lib" >> ~/.R/Makevars
+        echo "CPPFLAGS += -I${OPENSSL_PREFIX}/include" >> ~/.R/Makevars
     - uses: neurogenomics/rworkflows@master
       with:
         run_bioccheck: ${{ false }}
