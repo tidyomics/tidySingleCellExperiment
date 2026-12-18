@@ -77,3 +77,5 @@ Encoding: UTF-8
 RoxygenNote: 7.3.3
 URL: https://github.com/stemangiola/tidySingleCellExperiment
 BugReports: https://github.com/stemangiola/tidySingleCellExperiment/issues
+Remotes:
+    stemangiola/tidyHeatmap
