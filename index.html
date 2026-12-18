@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">tidySingleCellExperiment</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.2</span>
       </span>
     </div>
 
@@ -395,7 +395,10 @@
 <span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a></span>
 <span id="cb25-4"><a href="#cb25-4" tabindex="-1"></a><span class="do">## Warning in (function (A, nv = 5, nu = nv, maxit = 1000, work = nv + 16, :</span></span>
 <span id="cb25-5"><a href="#cb25-5" tabindex="-1"></a><span class="do">## You're computing too large a percentage of total singular values, use a</span></span>
-<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a><span class="do">## standard svd instead.</span></span></code></pre></div>
+<span id="cb25-6"><a href="#cb25-6" tabindex="-1"></a><span class="do">## standard svd instead.</span></span>
+<span id="cb25-7"><a href="#cb25-7" tabindex="-1"></a></span>
+<span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a><span class="do">## Warning in (function (A, nv = 5, nu = nv, maxit = 1000, work = nv + 16, : did</span></span>
+<span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a><span class="do">## not converge--results might be invalid!; try increasing maxit or work</span></span></code></pre></div>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pbmc_small_pca</span></span></code></pre></div>
 <div class="sourceCode" id="cb27"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a><span class="do">##  [90m# A SingleCellExperiment-tibble abstraction: 80 × 18 [39m</span></span>
@@ -783,15 +786,22 @@ plotly screenshot
 <div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pbmc_small</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="reference/aggregate_cells.html">aggregate_cells</a></span><span class="op">(</span><span class="va">groups</span>, assays <span class="op">=</span> <span class="st">"counts"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb61"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" tabindex="-1"></a><span class="do">## class: SummarizedExperiment </span></span>
-<span id="cb61-2"><a href="#cb61-2" tabindex="-1"></a><span class="do">## dim: 230 2 </span></span>
-<span id="cb61-3"><a href="#cb61-3" tabindex="-1"></a><span class="do">## metadata(0):</span></span>
-<span id="cb61-4"><a href="#cb61-4" tabindex="-1"></a><span class="do">## assays(1): counts</span></span>
-<span id="cb61-5"><a href="#cb61-5" tabindex="-1"></a><span class="do">## rownames(230): ACAP1 ACRBP ... ZNF330 ZNF76</span></span>
-<span id="cb61-6"><a href="#cb61-6" tabindex="-1"></a><span class="do">## rowData names(5): vst.mean vst.variance vst.variance.expected</span></span>
-<span id="cb61-7"><a href="#cb61-7" tabindex="-1"></a><span class="do">##   vst.variance.standardized vst.variable</span></span>
-<span id="cb61-8"><a href="#cb61-8" tabindex="-1"></a><span class="do">## colnames(2): g1 g2</span></span>
-<span id="cb61-9"><a href="#cb61-9" tabindex="-1"></a><span class="do">## colData names(4): .aggregated_cells groups orig.ident file</span></span></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" tabindex="-1"></a><span class="do">## Warning:  [1m [22mThe `.sample` argument of `aggregate_cells()` is deprecated as of</span></span>
+<span id="cb61-2"><a href="#cb61-2" tabindex="-1"></a><span class="do">## tidySingleCellExperiment 1.20.2.</span></span>
+<span id="cb61-3"><a href="#cb61-3" tabindex="-1"></a><span class="do">##  [36mℹ [39m Please use the `.by` argument instead.</span></span>
+<span id="cb61-4"><a href="#cb61-4" tabindex="-1"></a><span class="do">##  [90mThis warning is displayed once per session. [39m</span></span>
+<span id="cb61-5"><a href="#cb61-5" tabindex="-1"></a><span class="do">##  [90mCall `lifecycle::last_lifecycle_warnings()` to see where this warning was [39m</span></span>
+<span id="cb61-6"><a href="#cb61-6" tabindex="-1"></a><span class="do">##  [90mgenerated. [39m</span></span>
+<span id="cb61-7"><a href="#cb61-7" tabindex="-1"></a></span>
+<span id="cb61-8"><a href="#cb61-8" tabindex="-1"></a><span class="do">## class: SummarizedExperiment </span></span>
+<span id="cb61-9"><a href="#cb61-9" tabindex="-1"></a><span class="do">## dim: 230 2 </span></span>
+<span id="cb61-10"><a href="#cb61-10" tabindex="-1"></a><span class="do">## metadata(0):</span></span>
+<span id="cb61-11"><a href="#cb61-11" tabindex="-1"></a><span class="do">## assays(1): counts</span></span>
+<span id="cb61-12"><a href="#cb61-12" tabindex="-1"></a><span class="do">## rownames(230): MS4A1 CD79B ... SPON2 S100B</span></span>
+<span id="cb61-13"><a href="#cb61-13" tabindex="-1"></a><span class="do">## rowData names(5): vst.mean vst.variance vst.variance.expected</span></span>
+<span id="cb61-14"><a href="#cb61-14" tabindex="-1"></a><span class="do">##   vst.variance.standardized vst.variable</span></span>
+<span id="cb61-15"><a href="#cb61-15" tabindex="-1"></a><span class="do">## colnames: NULL</span></span>
+<span id="cb61-16"><a href="#cb61-16" tabindex="-1"></a><span class="do">## colData names(10): groups .aggregated_cells ... file ident</span></span></code></pre></div>
 </div>
 
   </div>

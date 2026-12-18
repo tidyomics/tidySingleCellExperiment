@@ -31,7 +31,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">tidySingleCellExperiment</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.2</span>
       </span>
     </div>
 
@@ -79,7 +79,7 @@ package</h1>
 Mangiola</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/stemangiola/tidySingleCellExperiment/blob/master/vignettes/introduction.Rmd" class="external-link"><code>vignettes/introduction.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/stemangiola/tidySingleCellExperiment/blob/update-aggregate-cells/vignettes/introduction.Rmd" class="external-link"><code>vignettes/introduction.Rmd</code></a></small>
       <div class="hidden name"><code>introduction.Rmd</code></div>
 
     </div>
@@ -775,11 +775,11 @@ object of class <em><a href="https://bioconductor.org/packages/3.24/SummarizedEx
 <span><span class="co">## dim: 230 2 </span></span>
 <span><span class="co">## metadata(0):</span></span>
 <span><span class="co">## assays(1): counts</span></span>
-<span><span class="co">## rownames(230): ACAP1 ACRBP ... ZNF330 ZNF76</span></span>
+<span><span class="co">## rownames(230): MS4A1 CD79B ... SPON2 S100B</span></span>
 <span><span class="co">## rowData names(5): vst.mean vst.variance vst.variance.expected</span></span>
 <span><span class="co">##   vst.variance.standardized vst.variable</span></span>
-<span><span class="co">## colnames(2): g1 g2</span></span>
-<span><span class="co">## colData names(4): .aggregated_cells groups orig.ident file</span></span></code></pre>
+<span><span class="co">## colnames: NULL</span></span>
+<span><span class="co">## colData names(10): groups .aggregated_cells ... file ident</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="session-info">Session Info<a class="anchor" aria-label="anchor" href="#session-info"></a>
@@ -812,7 +812,7 @@ object of class <em><a href="https://bioconductor.org/packages/3.24/SummarizedEx
 <span><span class="co">## other attached packages:</span></span>
 <span><span class="co">##  [1] dittoSeq_1.26.0                 Matrix_1.7-8                   </span></span>
 <span><span class="co">##  [3] tidyr_1.3.2                     dplyr_1.2.1                    </span></span>
-<span><span class="co">##  [5] tidySingleCellExperiment_1.25.1 ttservice_0.5.3                </span></span>
+<span><span class="co">##  [5] tidySingleCellExperiment_1.25.2 ttservice_0.5.3                </span></span>
 <span><span class="co">##  [7] tidyHeatmap_1.13.4              GGally_2.5.0                   </span></span>
 <span><span class="co">##  [9] purrr_1.3.0                     SingleCellSignalR_2.4.0        </span></span>
 <span><span class="co">## [11] SingleR_2.16.0                  celldex_1.24.0                 </span></span>
@@ -845,78 +845,79 @@ object of class <em><a href="https://bioconductor.org/packages/3.24/SummarizedEx
 <span><span class="co">##  [31] FNN_1.1.4.1               gridGraphics_0.5-1       </span></span>
 <span><span class="co">##  [33] shape_1.4.6.1             dendextend_1.19.1        </span></span>
 <span><span class="co">##  [35] car_3.1-5                 homologene_1.4.68.19.3.27</span></span>
-<span><span class="co">##  [37] fansi_1.0.7               ggbeeswarm_0.7.3         </span></span>
-<span><span class="co">##  [39] abind_1.4-8               lifecycle_1.0.5          </span></span>
-<span><span class="co">##  [41] yaml_2.3.12               edgeR_5.0.0              </span></span>
-<span><span class="co">##  [43] carData_3.0-6             rhdf5_2.58.1             </span></span>
-<span><span class="co">##  [45] SparseArray_1.14.0        BiocFileCache_3.4.0      </span></span>
-<span><span class="co">##  [47] Rtsne_0.17                grid_4.6.2               </span></span>
-<span><span class="co">##  [49] blob_1.3.0                dqrng_0.4.1              </span></span>
-<span><span class="co">##  [51] ExperimentHub_3.4.0       crayon_1.5.3             </span></span>
-<span><span class="co">##  [53] lattice_0.23-1            cowplot_1.2.0            </span></span>
-<span><span class="co">##  [55] beachmat_2.30.0           KEGGREST_1.54.0          </span></span>
-<span><span class="co">##  [57] magick_2.9.1              pillar_1.11.1            </span></span>
-<span><span class="co">##  [59] ComplexHeatmap_2.30.0     metapod_1.22.0           </span></span>
-<span><span class="co">##  [61] rjson_0.2.23              codetools_0.2-20         </span></span>
-<span><span class="co">##  [63] glue_1.8.1                ggiraph_0.9.9            </span></span>
-<span><span class="co">##  [65] ggfun_0.2.3               fontLiberation_0.1.0     </span></span>
-<span><span class="co">##  [67] data.table_1.18.6.1       vctrs_0.7.4              </span></span>
-<span><span class="co">##  [69] png_0.1-9                 gypsum_1.10.0            </span></span>
-<span><span class="co">##  [71] treeio_1.38.0             gtable_0.3.6             </span></span>
-<span><span class="co">##  [73] cachem_1.1.0              xfun_0.63                </span></span>
-<span><span class="co">##  [75] S4Arrays_1.14.3           survival_3.8-13          </span></span>
-<span><span class="co">##  [77] pheatmap_1.0.13           BulkSignalR_1.6.0        </span></span>
-<span><span class="co">##  [79] iterators_1.0.14          statmod_1.5.3            </span></span>
-<span><span class="co">##  [81] bluster_1.24.1            ellipsis_0.3.3           </span></span>
-<span><span class="co">##  [83] nlme_3.1-173              ggtree_4.4.0             </span></span>
-<span><span class="co">##  [85] bit64_4.8.6               fontquiver_0.2.1         </span></span>
-<span><span class="co">##  [87] alabaster.ranges_1.14.0   filelock_1.0.3           </span></span>
-<span><span class="co">##  [89] bslib_0.12.0              irlba_2.4.1              </span></span>
-<span><span class="co">##  [91] vipor_0.4.7               otel_0.3.0               </span></span>
-<span><span class="co">##  [93] colorspace_2.1-4          DBI_1.4.0                </span></span>
-<span><span class="co">##  [95] tidyselect_1.2.1          bit_4.6.0                </span></span>
-<span><span class="co">##  [97] compiler_4.6.2            curl_8.3.0               </span></span>
-<span><span class="co">##  [99] glmnet_5.2                httr2_1.3.0              </span></span>
-<span><span class="co">## [101] BiocNeighbors_2.8.0       matrixTests_0.2.3.1      </span></span>
-<span><span class="co">## [103] h5mread_1.6.0             desc_1.4.3               </span></span>
-<span><span class="co">## [105] fontBitstreamVera_0.1.1   DelayedArray_0.40.0      </span></span>
-<span><span class="co">## [107] plotly_4.12.1             scales_1.4.0             </span></span>
-<span><span class="co">## [109] rappdirs_0.3.4            stringr_1.6.0            </span></span>
-<span><span class="co">## [111] SpatialExperiment_1.24.0  digest_0.6.39            </span></span>
-<span><span class="co">## [113] alabaster.matrix_1.14.0   rmarkdown_2.32           </span></span>
-<span><span class="co">## [115] XVector_0.54.0            htmltools_0.5.9          </span></span>
-<span><span class="co">## [117] pkgconfig_2.0.3           sparseMatrixStats_1.26.0 </span></span>
-<span><span class="co">## [119] stabledist_0.7-2          dbplyr_2.6.1             </span></span>
-<span><span class="co">## [121] fastmap_1.2.0             rlang_1.3.0              </span></span>
-<span><span class="co">## [123] GlobalOptions_0.1.4       htmlwidgets_1.6.4        </span></span>
-<span><span class="co">## [125] prettydoc_0.4.1           DelayedMatrixStats_1.36.0</span></span>
-<span><span class="co">## [127] farver_2.1.2              jquerylib_0.1.4          </span></span>
-<span><span class="co">## [129] jsonlite_2.0.0            BiocParallel_1.48.1      </span></span>
-<span><span class="co">## [131] BiocSingular_1.30.0       RCurl_1.98-1.20          </span></span>
-<span><span class="co">## [133] magrittr_2.0.5            Formula_1.2-6            </span></span>
-<span><span class="co">## [135] ggplotify_0.1.4           patchwork_1.3.2          </span></span>
-<span><span class="co">## [137] Rhdf5lib_2.2.0            Rcpp_1.1.2               </span></span>
-<span><span class="co">## [139] ape_5.8-1                 babelgene_22.9           </span></span>
-<span><span class="co">## [141] viridis_0.6.5             gdtools_0.6.0            </span></span>
-<span><span class="co">## [143] stringi_1.8.9             alabaster.schemas_1.14.0 </span></span>
-<span><span class="co">## [145] ggalluvial_0.12.6         MASS_7.3-66              </span></span>
-<span><span class="co">## [147] AnnotationHub_4.4.1       ggstats_0.14.0           </span></span>
-<span><span class="co">## [149] parallel_4.6.2            ggrepel_0.9.8            </span></span>
-<span><span class="co">## [151] Biostrings_2.82.0         splines_4.6.2            </span></span>
-<span><span class="co">## [153] multtest_2.70.0           circlize_0.4.18          </span></span>
-<span><span class="co">## [155] ggpubr_1.0.0              ggsignif_0.6.4           </span></span>
-<span><span class="co">## [157] treelayout_0.1.2          ScaledMatrix_1.22.0      </span></span>
-<span><span class="co">## [159] gprofiler2_0.2.4          BiocVersion_3.24.0       </span></span>
-<span><span class="co">## [161] evaluate_1.0.5            BiocManager_1.30.27      </span></span>
-<span><span class="co">## [163] foreach_1.5.2             RANN_2.6.3               </span></span>
-<span><span class="co">## [165] clue_0.3-68               BiocBaseUtils_1.16.0     </span></span>
-<span><span class="co">## [167] rsvd_2.0.0                broom_1.0.13             </span></span>
-<span><span class="co">## [169] RSpectra_0.16-2           tidytree_0.5.0           </span></span>
-<span><span class="co">## [171] rstatix_1.1.0             viridisLite_0.4.3        </span></span>
-<span><span class="co">## [173] ragg_1.6.0                tibble_3.3.1             </span></span>
-<span><span class="co">## [175] aplot_0.3.2               memoise_2.0.1            </span></span>
-<span><span class="co">## [177] beeswarm_0.4.0            AnnotationDbi_1.76.1     </span></span>
-<span><span class="co">## [179] cluster_2.1.8.3           BiocStyle_2.42.0</span></span></code></pre>
+<span><span class="co">##  [37] scrapper_1.8.0            fansi_1.0.7              </span></span>
+<span><span class="co">##  [39] ggbeeswarm_0.7.3          abind_1.4-8              </span></span>
+<span><span class="co">##  [41] lifecycle_1.0.5           yaml_2.3.12              </span></span>
+<span><span class="co">##  [43] edgeR_5.0.0               carData_3.0-6            </span></span>
+<span><span class="co">##  [45] rhdf5_2.58.1              SparseArray_1.14.0       </span></span>
+<span><span class="co">##  [47] BiocFileCache_3.4.0       Rtsne_0.17               </span></span>
+<span><span class="co">##  [49] grid_4.6.2                blob_1.3.0               </span></span>
+<span><span class="co">##  [51] dqrng_0.4.1               ExperimentHub_3.4.0      </span></span>
+<span><span class="co">##  [53] crayon_1.5.3              lattice_0.23-1           </span></span>
+<span><span class="co">##  [55] cowplot_1.2.0             beachmat_2.30.0          </span></span>
+<span><span class="co">##  [57] KEGGREST_1.54.0           magick_2.9.1             </span></span>
+<span><span class="co">##  [59] pillar_1.11.1             ComplexHeatmap_2.30.0    </span></span>
+<span><span class="co">##  [61] metapod_1.22.0            rjson_0.2.23             </span></span>
+<span><span class="co">##  [63] codetools_0.2-20          glue_1.8.1               </span></span>
+<span><span class="co">##  [65] ggiraph_0.9.9             ggfun_0.2.3              </span></span>
+<span><span class="co">##  [67] fontLiberation_0.1.0      data.table_1.18.6.1      </span></span>
+<span><span class="co">##  [69] vctrs_0.7.4               png_0.1-9                </span></span>
+<span><span class="co">##  [71] gypsum_1.10.0             treeio_1.38.0            </span></span>
+<span><span class="co">##  [73] gtable_0.3.6              cachem_1.1.0             </span></span>
+<span><span class="co">##  [75] xfun_0.63                 S4Arrays_1.14.3          </span></span>
+<span><span class="co">##  [77] survival_3.8-13           pheatmap_1.0.13          </span></span>
+<span><span class="co">##  [79] BulkSignalR_1.6.0         iterators_1.0.14         </span></span>
+<span><span class="co">##  [81] statmod_1.5.3             bluster_1.24.1           </span></span>
+<span><span class="co">##  [83] ellipsis_0.3.3            nlme_3.1-173             </span></span>
+<span><span class="co">##  [85] ggtree_4.4.0              bit64_4.8.6              </span></span>
+<span><span class="co">##  [87] fontquiver_0.2.1          alabaster.ranges_1.14.0  </span></span>
+<span><span class="co">##  [89] filelock_1.0.3            bslib_0.12.0             </span></span>
+<span><span class="co">##  [91] irlba_2.4.1               vipor_0.4.7              </span></span>
+<span><span class="co">##  [93] otel_0.3.0                colorspace_2.1-4         </span></span>
+<span><span class="co">##  [95] DBI_1.4.0                 tidyselect_1.2.1         </span></span>
+<span><span class="co">##  [97] bit_4.6.0                 compiler_4.6.2           </span></span>
+<span><span class="co">##  [99] curl_8.3.0                glmnet_5.2               </span></span>
+<span><span class="co">## [101] httr2_1.3.0               BiocNeighbors_2.8.0      </span></span>
+<span><span class="co">## [103] matrixTests_0.2.3.1       h5mread_1.6.0            </span></span>
+<span><span class="co">## [105] desc_1.4.3                fontBitstreamVera_0.1.1  </span></span>
+<span><span class="co">## [107] DelayedArray_0.40.0       plotly_4.12.1            </span></span>
+<span><span class="co">## [109] scales_1.4.0              rappdirs_0.3.4           </span></span>
+<span><span class="co">## [111] stringr_1.6.0             SpatialExperiment_1.24.0 </span></span>
+<span><span class="co">## [113] digest_0.6.39             alabaster.matrix_1.14.0  </span></span>
+<span><span class="co">## [115] rmarkdown_2.32            XVector_0.54.0           </span></span>
+<span><span class="co">## [117] htmltools_0.5.9           pkgconfig_2.0.3          </span></span>
+<span><span class="co">## [119] sparseMatrixStats_1.26.0  stabledist_0.7-2         </span></span>
+<span><span class="co">## [121] dbplyr_2.6.1              fastmap_1.2.0            </span></span>
+<span><span class="co">## [123] rlang_1.3.0               GlobalOptions_0.1.4      </span></span>
+<span><span class="co">## [125] htmlwidgets_1.6.4         prettydoc_0.4.1          </span></span>
+<span><span class="co">## [127] DelayedMatrixStats_1.36.0 farver_2.1.2             </span></span>
+<span><span class="co">## [129] jquerylib_0.1.4           jsonlite_2.0.0           </span></span>
+<span><span class="co">## [131] BiocParallel_1.48.1       BiocSingular_1.30.0      </span></span>
+<span><span class="co">## [133] RCurl_1.98-1.20           magrittr_2.0.5           </span></span>
+<span><span class="co">## [135] Formula_1.2-6             ggplotify_0.1.4          </span></span>
+<span><span class="co">## [137] patchwork_1.3.2           Rhdf5lib_2.2.0           </span></span>
+<span><span class="co">## [139] Rcpp_1.1.2                ape_5.8-1                </span></span>
+<span><span class="co">## [141] babelgene_22.9            viridis_0.6.5            </span></span>
+<span><span class="co">## [143] gdtools_0.6.0             stringi_1.8.9            </span></span>
+<span><span class="co">## [145] alabaster.schemas_1.14.0  ggalluvial_0.12.6        </span></span>
+<span><span class="co">## [147] MASS_7.3-66               AnnotationHub_4.4.1      </span></span>
+<span><span class="co">## [149] ggstats_0.14.0            parallel_4.6.2           </span></span>
+<span><span class="co">## [151] ggrepel_0.9.8             Biostrings_2.82.0        </span></span>
+<span><span class="co">## [153] splines_4.6.2             multtest_2.70.0          </span></span>
+<span><span class="co">## [155] circlize_0.4.18           ggpubr_1.0.0             </span></span>
+<span><span class="co">## [157] ggsignif_0.6.4            treelayout_0.1.2         </span></span>
+<span><span class="co">## [159] ScaledMatrix_1.22.0       gprofiler2_0.2.4         </span></span>
+<span><span class="co">## [161] BiocVersion_3.24.0        evaluate_1.0.5           </span></span>
+<span><span class="co">## [163] BiocManager_1.30.27       foreach_1.5.2            </span></span>
+<span><span class="co">## [165] RANN_2.6.3                clue_0.3-68              </span></span>
+<span><span class="co">## [167] BiocBaseUtils_1.16.0      rsvd_2.0.0               </span></span>
+<span><span class="co">## [169] broom_1.0.13              RSpectra_0.16-2          </span></span>
+<span><span class="co">## [171] tidytree_0.5.0            rstatix_1.1.0            </span></span>
+<span><span class="co">## [173] viridisLite_0.4.3         ragg_1.6.0               </span></span>
+<span><span class="co">## [175] tibble_3.3.1              aplot_0.3.2              </span></span>
+<span><span class="co">## [177] memoise_2.0.1             beeswarm_0.4.0           </span></span>
+<span><span class="co">## [179] AnnotationDbi_1.76.1      cluster_2.1.8.3          </span></span>
+<span><span class="co">## [181] BiocStyle_2.42.0</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
