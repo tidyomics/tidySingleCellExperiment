@@ -603,14 +603,24 @@ full_join.SingleCellExperiment <- .join_factory(dplyr::full_join, TRUE)
 #'
 #' @importFrom SummarizedExperiment colData
 #' @importFrom dplyr slice
+#' @importFrom tibble rowid_to_column
 #' @export
 slice.SingleCellExperiment <- function(.data, ..., .by=NULL, .preserve=FALSE) {
-    new_meta <- .data |>
+    row_number___ <- NULL
+    cell_col <- c_(.data)$name
+    meta_df <- .data |>
         colData() |>
-        as.data.frame() |>
-        dplyr::slice(..., .by=.by, .preserve=.preserve)
-    
-    .data[, rownames(new_meta)]
+        as.data.frame()
+    if (!is.null(colnames(.data)) && !(cell_col %in% colnames(meta_df))) {
+        meta_df[[cell_col]] <- colnames(.data)
+    }
+
+    idx <- meta_df |>
+        rowid_to_column(var="row_number___") |>
+        dplyr::slice(..., .by={{ .by }}, .preserve=.preserve) |>
+        pull(row_number___)
+
+    .data[, idx]
 }
 
 #' @name slice_sample

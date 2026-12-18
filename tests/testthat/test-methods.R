@@ -75,7 +75,10 @@ test_that("aggregate_cells()", {
     expect_gt(ncol(rowData(fd)), 0L)
     expect_identical(rownames(rowData(fd)), rownames(rowData(df)))
 
-    # .sample is soft-deprecated — still works but warns
+    # .sample is soft-deprecated — still works but warns.
+    # lifecycle shows a soft-deprecation warning only once per session,
+    # so force it here in case an earlier test already triggered it
+    rlang::local_options(lifecycle_verbosity = "warning")
     expect_warning(
         aggregate_cells(df, c(factor, string)),
         regexp="deprecated"

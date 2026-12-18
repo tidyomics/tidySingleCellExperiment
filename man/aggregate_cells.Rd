@@ -5,8 +5,9 @@
 \alias{aggregate_cells,SingleCellExperiment-method}
 \title{Aggregate cells}
 \usage{
-aggregate_cells(.data, slot = "data", assays = NULL,
-  aggregation_function = Matrix::rowSums, .by = NULL, .sample = NULL, ...)
+\S4method{aggregate_cells}{SingleCellExperiment}(.data, .sample = NULL,
+  slot = "data", assays = NULL, aggregation_function = Matrix::rowSums,
+  .by = NULL, ...)
 }
 \arguments{
 \item{.data}{A tidySingleCellExperiment object}

@@ -131,8 +131,9 @@ tidy.SingleCellExperiment <- function(x, ...) {
 #' pbmc_small_pseudo_bulk <- pbmc_small |>
 #'   aggregate_cells(.by = c(groups, ident), assays = "counts")
 #'
-#' @usage aggregate_cells(.data, slot = "data", assays = NULL,
-#'   aggregation_function = Matrix::rowSums, .by = NULL, .sample = NULL, ...)
+#' @usage \S4method{aggregate_cells}{SingleCellExperiment}(.data, .sample = NULL,
+#'   slot = "data", assays = NULL, aggregation_function = Matrix::rowSums,
+#'   .by = NULL, ...)
 #'
 #' @param .by Grouping columns (tidyverse-style).
 #' @param .sample \lifecycle{soft-deprecated} Use `.by` instead.
@@ -143,7 +144,6 @@ tidy.SingleCellExperiment <- function(x, ...) {
 #' @return A `SummarizedExperiment` object with aggregated assays,
 #'   preserving `rowData` and aggregated `colData`.
 #'
-#' @importFrom rlang as_quosure
 #' @importFrom lifecycle deprecate_soft
 #' @importFrom Matrix rowSums
 #' @importFrom ttservice aggregate_cells
@@ -151,6 +151,7 @@ tidy.SingleCellExperiment <- function(x, ...) {
 #' @importFrom SummarizedExperiment assays
 #' @importFrom SummarizedExperiment assay
 #' @importFrom SummarizedExperiment assayNames
+#' @importFrom SummarizedExperiment assayNames<-
 #' @importFrom SummarizedExperiment rowData
 #' @importFrom SummarizedExperiment colData
 #'
@@ -160,38 +161,57 @@ setMethod("aggregate_cells", "SingleCellExperiment", function(.data,
     .by=NULL,
     ...) {
 
-    # Re-capture NSE arguments from the original call, since S4 dispatch
-    # evaluates arguments before passing to the method body. Walk up the call
-    # stack past the S4 `.local` wrapper to find the actual user call.
-    cl <- sys.call(sys.parent(1L))
-    if (is.null(cl) || !is.call(cl)) cl <- sys.call()
-    cl_names <- names(cl)
+    # Capture the grouping columns as written by the user. enquo() follows
+    # the promises through S4 dispatch, so no call-stack inspection is needed
+    by_quo <- rlang::enquo(.by)
+    sample_quo <- rlang::enquo(.sample)
 
-    # Determine which grouping argument was supplied (unevaluated)
-    if (!is.null(cl_names) && ".by" %in% cl_names) {
-        grouping_quo <- rlang::as_quosure(cl[[".by"]], parent.frame())
-    } else if (!is.null(cl_names) && ".sample" %in% cl_names) {
+    # S4 forwards .sample to its internal .local() wrapper as the bare symbol
+    # `.sample`, so read the expression the user wrote from the method's frame
+    method_frame <- parent.frame()
+    if (identical(rlang::quo_get_expr(sample_quo), quote(.sample))) {
+        sample_expr <- eval(quote(substitute(.sample)), method_frame)
+        sample_quo <- rlang::new_quosure(sample_expr, method_frame)
+    }
+
+    # The environment aggregate_cells() was called from; lifecycle uses it to
+    # decide whether the deprecated call comes from the user. The number of
+    # frames between here and the user varies (S4 dispatch, testthat), so find
+    # the frame of the aggregate_cells() generic and take its caller
+    user_env <- parent.frame()
+    for (frame_id in rev(seq_len(sys.nframe()))) {
+        frame_function <- sys.function(frame_id)
+        if (methods::is(frame_function, "standardGeneric") &&
+            identical(frame_function@generic[[1L]], "aggregate_cells")) {
+            user_env <- sys.frame(sys.parents()[frame_id])
+            break
+        }
+    }
+
+    if (!rlang::quo_is_null(by_quo)) {
+        grouping_quo <- by_quo
+    } else if (!rlang::quo_is_null(sample_quo)) {
+        # .sample (named or positional) is the deprecated way to group
         lifecycle::deprecate_soft(
             "1.20.2",
             "aggregate_cells(.sample=)",
             "aggregate_cells(.by=)",
-            id = "aggregate_cells-sample-named"
+            user_env = user_env
         )
-        grouping_quo <- rlang::as_quosure(cl[[".sample"]], parent.frame())
-    } else if (length(cl) >= 3L) {
-        # Positional second argument — treat as the deprecated .sample path
-        lifecycle::deprecate_soft(
-            "1.20.2",
-            "aggregate_cells(.sample=)",
-            "aggregate_cells(.by=)",
-            id = "aggregate_cells-sample-positional"
-        )
-        grouping_quo <- rlang::as_quosure(cl[[3L]], parent.frame())
+        grouping_quo <- sample_quo
     } else {
         stop("`.by` must be specified.", call.=FALSE)
     }
 
     grouping_cols <- quosure_column_names(grouping_quo)
+
+    safe_assay_names <- get_safe_assay_names(.data)
+    if (length(safe_assay_names) == 0L) {
+        stop("tidySingleCellExperiment says:",
+            " there are no assays in the",
+            " source SingleCellExperiment.")
+    }
+    assayNames(.data) <- safe_assay_names
 
     use_assays <- if (is.null(assays)) assayNames(.data) else assays
     if (!all(use_assays %in% assayNames(.data))) {

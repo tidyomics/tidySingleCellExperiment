@@ -1,13 +1,25 @@
 \name{NEWS}
 \title{News for Package \pkg{tidySingleCellExperiment}}
 
-\section{Changes in version 1.20.2, Bioconductor 3.22 Release}{
+\section{Changes in version 1.25.2}{
 \itemize{
     \item Refactored \code{aggregate_cells()} to use \code{scrapper::aggregateAcrossCells.se()} for cell aggregation.
     \item \code{aggregate_cells()} now returns a \code{SummarizedExperiment} with preserved \code{rowData} and aggregated \code{colData}.
     \item Added \code{.by} argument to \code{aggregate_cells()} for tidyverse-style grouping.
     \item Soft-deprecated \code{.sample} in \code{aggregate_cells()} in favor of \code{.by}.
     \item Added \pkg{scrapper} to Suggests.
+}}
+
+\section{Changes in version 1.20.3}{
+\itemize{
+    \item Sped up and fixed \code{as_tibble()} for \code{SingleCellExperiment} objects with nested \code{DataFrame}, \code{SplitDataFrameList}, \code{List}, \code{GRanges}, \code{Rle}, or sparse matrix columns in \code{colData}, avoiding slow coercion through \code{S4Vectors::as.data.frame()} and per-element S4 allocation.
+    \item Added unit tests for nested \code{colData} types, existing \code{.cell} columns, and unnamed/empty \code{SingleCellExperiment} objects.
+}}
+
+\section{Changes in version 1.20.2}{
+\itemize{
+    \item Fixed \code{.by} grouping in \code{slice()} for \code{SingleCellExperiment} objects (properly embracing \code{.by}, exposing \code{.cell}, and subsetting by integer row indices).
+    \item Added unit tests verifying \code{.by}/\code{by} grouping across \code{slice()}, \code{slice_*()}, \code{mutate()}, \code{filter()}, and \code{summarise()}.
 }}
 
 \section{Changes in version 1.19.2, Bioconductor 3.22 Release}{

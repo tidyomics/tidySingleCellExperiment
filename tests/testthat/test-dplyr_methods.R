@@ -248,6 +248,94 @@ test_that("slice()", {
     expect_identical(slice(df, -i), df[, -i])
 })
 
+test_that("slice() supports .by grouping", {
+    res <- pbmc_small |> slice(1:2, .by = groups)
+    expect_s4_class(res, "SingleCellExperiment")
+    expect_equal(ncol(res), length(unique(pbmc_small$groups)) * 2)
+    expected_cells <- pbmc_small |>
+        as_tibble() |>
+        dplyr::slice(1:2, .by = groups) |>
+        pull(.cell)
+    expect_equal(colnames(res), expected_cells)
+
+    res_multi <- pbmc_small |> slice(1, .by = c(groups, letter.idents))
+    expect_s4_class(res_multi, "SingleCellExperiment")
+    expected_multi <- pbmc_small |>
+        as_tibble() |>
+        dplyr::slice(1, .by = c(groups, letter.idents)) |>
+        pull(.cell)
+    expect_equal(colnames(res_multi), expected_multi)
+
+    res_expr <- pbmc_small |> slice(which.max(nFeature_RNA), .by = groups)
+    expect_s4_class(res_expr, "SingleCellExperiment")
+    expected_expr <- pbmc_small |>
+        as_tibble() |>
+        dplyr::slice(which.max(nFeature_RNA), .by = groups) |>
+        pull(.cell)
+    expect_equal(colnames(res_expr), expected_expr)
+
+    expect_equal(ncol(slice(pbmc_small, 0, .by = groups)), 0)
+})
+
+test_that("slice_* helpers support by grouping", {
+    res_head <- pbmc_small |> slice_head(n = 2, by = groups)
+    expect_s4_class(res_head, "SingleCellExperiment")
+    expect_equal(
+        colnames(res_head),
+        pbmc_small |> as_tibble() |> dplyr::slice_head(n = 2, by = groups) |> pull(.cell)
+    )
+
+    res_tail <- pbmc_small |> slice_tail(n = 2, by = groups)
+    expect_s4_class(res_tail, "SingleCellExperiment")
+    expect_equal(
+        colnames(res_tail),
+        pbmc_small |> as_tibble() |> dplyr::slice_tail(n = 2, by = groups) |> pull(.cell)
+    )
+
+    res_min <- pbmc_small |> slice_min(nFeature_RNA, n = 2, by = groups, with_ties = FALSE)
+    expect_s4_class(res_min, "SingleCellExperiment")
+    expect_equal(
+        colnames(res_min),
+        pbmc_small |> as_tibble() |> dplyr::slice_min(nFeature_RNA, n = 2, by = groups, with_ties = FALSE) |> pull(.cell)
+    )
+
+    res_max <- pbmc_small |> slice_max(nFeature_RNA, n = 2, by = groups, with_ties = FALSE)
+    expect_s4_class(res_max, "SingleCellExperiment")
+    expect_equal(
+        colnames(res_max),
+        pbmc_small |> as_tibble() |> dplyr::slice_max(nFeature_RNA, n = 2, by = groups, with_ties = FALSE) |> pull(.cell)
+    )
+
+    res_sample <- pbmc_small |> slice_sample(n = 2, by = groups)
+    expect_s4_class(res_sample, "SingleCellExperiment")
+    expect_equal(ncol(res_sample), length(unique(pbmc_small$groups)) * 2)
+})
+
+test_that("mutate(), filter(), and summarise() support .by grouping", {
+    res_mut <- pbmc_small |> mutate(mean_nF = mean(nFeature_RNA), .by = groups)
+    expect_s4_class(res_mut, "SingleCellExperiment")
+    expect_equal(
+        colData(res_mut)[["mean_nF"]],
+        pbmc_small |> as_tibble() |> dplyr::mutate(mean_nF = mean(nFeature_RNA), .by = groups) |> pull(mean_nF)
+    )
+
+    res_filt <- pbmc_small |> filter(nFeature_RNA > mean(nFeature_RNA), .by = groups)
+    expect_s4_class(res_filt, "SingleCellExperiment")
+    expect_equal(
+        colnames(res_filt),
+        pbmc_small |> as_tibble() |> dplyr::filter(nFeature_RNA > mean(nFeature_RNA), .by = groups) |> pull(.cell)
+    )
+
+    res_sum <- suppressMessages(
+        pbmc_small |> summarise(mean_nF = mean(nFeature_RNA), .by = groups)
+    )
+    expect_s3_class(res_sum, "tbl_df")
+    expect_equal(
+        res_sum,
+        pbmc_small |> as_tibble() |> dplyr::summarise(mean_nF = mean(nFeature_RNA), .by = groups)
+    )
+})
+
 test_that("slice_sample()", {
     pbmc_small |>
         slice_sample(n=0) |>
