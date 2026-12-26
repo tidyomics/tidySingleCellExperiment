@@ -87,4 +87,8 @@ test_that("aggregate_cells()", {
         aggregate_cells(df, .sample = c(factor, string)),
         regexp="deprecated"
     )
+
+    # without grouping columns the error says what is missing
+    expect_error(aggregate_cells(df), "`.by` must be specified")
+    expect_error(aggregate_cells(df, .by = NULL), "`.by` must be specified")
 })

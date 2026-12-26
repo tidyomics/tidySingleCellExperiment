@@ -5,9 +5,14 @@
 \alias{aggregate_cells,SingleCellExperiment-method}
 \title{Aggregate cells}
 \usage{
-\S4method{aggregate_cells}{SingleCellExperiment}(.data, .sample = NULL,
-  slot = "data", assays = NULL, aggregation_function = Matrix::rowSums,
-  .by = NULL, ...)
+\S4method{aggregate_cells}{SingleCellExperiment}(
+  .data,
+  .sample = NULL,
+  slot = "data",
+  assays = NULL,
+  aggregation_function = Matrix::rowSums,
+  ...
+)
 }
 \arguments{
 \item{.data}{A tidySingleCellExperiment object}
@@ -20,9 +25,8 @@
 
 \item{aggregation_function}{The method of cell-feature value aggregation}
 
-\item{.by}{Grouping columns (tidyverse-style).}
-
-\item{...}{Used for future extendibility}
+\item{...}{`.by`: the columns to group cells by (tidyverse-style), for
+example `.by = c(groups, ident)`.}
 }
 \value{
 A `SummarizedExperiment` object with aggregated assays,

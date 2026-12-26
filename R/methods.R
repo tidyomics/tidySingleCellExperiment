@@ -131,12 +131,9 @@ tidy.SingleCellExperiment <- function(x, ...) {
 #' pbmc_small_pseudo_bulk <- pbmc_small |>
 #'   aggregate_cells(.by = c(groups, ident), assays = "counts")
 #'
-#' @usage \S4method{aggregate_cells}{SingleCellExperiment}(.data, .sample = NULL,
-#'   slot = "data", assays = NULL, aggregation_function = Matrix::rowSums,
-#'   .by = NULL, ...)
-#'
-#' @param .by Grouping columns (tidyverse-style).
 #' @param .sample \lifecycle{soft-deprecated} Use `.by` instead.
+#' @param ... `.by`: the columns to group cells by (tidyverse-style), for
+#'   example `.by = c(groups, ident)`.
 #'
 #' @references
 #' Hutchison, W.J., Keyes, T.J., The tidyomics Consortium. et al. The tidyomics ecosystem: enhancing omic data analyses. Nat Methods 21, 1166–1170 (2024). https://doi.org/10.1038/s41592-024-02299-2
@@ -158,45 +155,21 @@ tidy.SingleCellExperiment <- function(x, ...) {
 setMethod("aggregate_cells", "SingleCellExperiment", function(.data,
     .sample=NULL, slot="data", assays=NULL,
     aggregation_function=Matrix::rowSums,
-    .by=NULL,
     ...) {
 
-    # Capture the grouping columns as written by the user. enquo() follows
-    # the promises through S4 dispatch, so no call-stack inspection is needed
-    by_quo <- rlang::enquo(.by)
+    # `.by` is read from `...` so that this method keeps the same arguments as
+    # the ttservice generic
+    by_quo <- rlang::enquos(...)$.by
     sample_quo <- rlang::enquo(.sample)
 
-    # S4 forwards .sample to its internal .local() wrapper as the bare symbol
-    # `.sample`, so read the expression the user wrote from the method's frame
-    method_frame <- parent.frame()
-    if (identical(rlang::quo_get_expr(sample_quo), quote(.sample))) {
-        sample_expr <- eval(quote(substitute(.sample)), method_frame)
-        sample_quo <- rlang::new_quosure(sample_expr, method_frame)
-    }
-
-    # The environment aggregate_cells() was called from; lifecycle uses it to
-    # decide whether the deprecated call comes from the user. The number of
-    # frames between here and the user varies (S4 dispatch, testthat), so find
-    # the frame of the aggregate_cells() generic and take its caller
-    user_env <- parent.frame()
-    for (frame_id in rev(seq_len(sys.nframe()))) {
-        frame_function <- sys.function(frame_id)
-        if (methods::is(frame_function, "standardGeneric") &&
-            identical(frame_function@generic[[1L]], "aggregate_cells")) {
-            user_env <- sys.frame(sys.parents()[frame_id])
-            break
-        }
-    }
-
-    if (!rlang::quo_is_null(by_quo)) {
+    if (!is.null(by_quo) && !rlang::quo_is_null(by_quo)) {
         grouping_quo <- by_quo
     } else if (!rlang::quo_is_null(sample_quo)) {
         # .sample (named or positional) is the deprecated way to group
         lifecycle::deprecate_soft(
             "1.20.2",
             "aggregate_cells(.sample=)",
-            "aggregate_cells(.by=)",
-            user_env = user_env
+            "aggregate_cells(.by=)"
         )
         grouping_quo <- sample_quo
     } else {
