@@ -1,6 +1,15 @@
 \name{NEWS}
 \title{News for Package \pkg{tidySingleCellExperiment}}
 
+\section{Changes in version 1.25.2}{
+\itemize{
+    \item Refactored \code{aggregate_cells()} to use \code{scrapper::aggregateAcrossCells.se()} for cell aggregation.
+    \item \code{aggregate_cells()} now returns a \code{SummarizedExperiment} with preserved \code{rowData} and aggregated \code{colData}.
+    \item Added \code{.by} argument to \code{aggregate_cells()} for tidyverse-style grouping.
+    \item Soft-deprecated \code{.sample} in \code{aggregate_cells()} in favor of \code{.by}.
+    \item Added \pkg{scrapper} to Suggests.
+}}
+
 \section{Changes in version 1.20.3}{
 \itemize{
     \item Sped up and fixed \code{as_tibble()} for \code{SingleCellExperiment} objects with nested \code{DataFrame}, \code{SplitDataFrameList}, \code{List}, \code{GRanges}, \code{Rle}, or sparse matrix columns in \code{colData}, avoiding slow coercion through \code{S4Vectors::as.data.frame()} and per-element S4 allocation.
